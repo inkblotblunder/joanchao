@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>joanchao — comics, zines &amp; small things in the mail</title>
+<meta name="description" content="Joan Chao makes autobiographical comics about the absurdity of everyday life. New site under construction.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Bebas+Neue&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --peach: #f6b78c;
+    --butter: #ffeeaa;
+    --sky: #c9f2ff;
+    --coral: #f65058;
+    --mint: #9cf4a1;
+    --lavender: #b9a3e3;
+    --blue: #3d95ce;
+    --ink: #111;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 56px 20px;
+    background: var(--peach);
+    color: var(--ink);
+    font-family: "Lato", system-ui, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ---------- background shapes ---------- */
+  .shapes { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .shapes > * { position: absolute; }
+  .circle-butter { width: 340px; height: 340px; border-radius: 50%; background: var(--butter); right: -90px; bottom: -70px; }
+  .circle-sky   { width: 120px; height: 120px; border-radius: 50%; background: var(--sky); left: 7%; bottom: 12%; }
+  .dot          { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); left: 4%; top: 58%; }
+  .dot.small    { width: 16px; height: 16px; left: auto; right: 22%; top: 9%; }
+  .pill-mint    { width: 190px; height: 64px; border-radius: 40px; background: var(--mint); left: -40px; top: 14%; transform: rotate(-14deg); }
+  .rect-lav     { width: 130px; height: 130px; border-radius: 18px; background: var(--lavender); opacity: .7; right: 9%; top: 22%; transform: rotate(18deg); }
+  .star         { width: 170px; right: -24px; top: -20px; transform: rotate(12deg); }
+  .star.small   { width: 70px; left: 18%; top: 6%; right: auto; transform: rotate(-10deg); }
+  .squiggle     { width: 240px; left: 3%; bottom: 3%; }
+  .tri          { width: 0; height: 0; border-left: 46px solid transparent; border-right: 46px solid transparent; border-bottom: 80px solid var(--coral); opacity: .85; right: 30%; bottom: 6%; transform: rotate(-12deg); }
+
+  /* ---------- card ---------- */
+  .card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 560px;
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 8px 8px 0 var(--ink);
+    padding: 40px 34px 32px;
+  }
+  .title-block {
+    display: inline-block;
+    background: var(--butter);
+    padding: 10px 22px 4px;
+    margin: 0 0 14px -50px;
+    border: 3px solid var(--ink);
+    transform: rotate(-2deg);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  h1 {
+    font-family: "Bebas Neue", Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(3.2rem, 11vw, 4.4rem);
+    line-height: .95;
+    margin: 0;
+    letter-spacing: 1px;
+  }
+  .tagline { margin: 6px 0 22px; font-size: 1.08rem; }
+  .status {
+    font-family: "Balsamiq Sans", cursive;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 24px;
+  }
+  .status span {
+    background: linear-gradient(transparent 55%, var(--sky) 55%);
+    padding: 0 4px;
+  }
+
+  .links { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: "Balsamiq Sans", cursive;
+    font-weight: 700;
+    font-size: 1.12rem;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .links a small {
+    display: block;
+    font-family: "Lato", system-ui, sans-serif;
+    font-weight: 400;
+    font-size: .9rem;
+    opacity: .85;
+  }
+  .links a .arrow { font-size: 1.4rem; flex-shrink: 0; }
+  .links a:hover, .links a:focus-visible {
+    transform: translate(-3px, -3px);
+    box-shadow: 5px 5px 0 var(--ink);
+    outline: none;
+  }
+  .links a.coral { background: var(--coral); color: #fff; }
+  .links a.mint  { background: var(--mint); }
+  .links a.lav   { background: var(--lavender); }
+
+  footer {
+    margin-top: 24px;
+    font-family: "Balsamiq Sans", cursive;
+    font-size: 1rem;
+  }
+  footer a { color: var(--ink); }
+
+  @media (max-width: 560px) {
+    .card { padding: 34px 22px 26px; box-shadow: 6px 6px 0 var(--ink); }
+    .title-block { margin-left: -36px; }
+    .rect-lav, .tri { display: none; }
+    .circle-butter { width: 240px; height: 240px; }
+    .star { width: 120px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .links a { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="shapes" aria-hidden="true">
+    <div class="circle-butter"></div>
+    <div class="circle-sky"></div>
+    <div class="pill-mint"></div>
+    <div class="rect-lav"></div>
+    <div class="tri"></div>
+    <div class="dot"></div>
+    <div class="dot small"></div>
+    <svg class="star" viewBox="0 0 100 100"><path fill="#c9f2ff" d="M50 4 L62 36 L96 38 L69 59 L79 93 L50 73 L21 93 L31 59 L4 38 L38 36 Z" stroke-linejoin="round"/></svg>
+    <svg class="star small" viewBox="0 0 100 100"><path fill="#ffeeaa" d="M50 4 L62 36 L96 38 L69 59 L79 93 L50 73 L21 93 L31 59 L4 38 L38 36 Z"/></svg>
+    <svg class="squiggle" viewBox="0 0 240 60" fill="none"><path d="M6 40 C 30 6, 52 6, 70 32 S 110 58, 130 30 S 172 4, 192 30 S 222 52, 234 22" stroke="#9d7ad2" stroke-opacity=".6" stroke-width="12" stroke-linecap="round"/></svg>
+  </div>
+
+  <main class="card">
+    <div class="title-block"><h1>joanchao</h1></div>
+    <p class="tagline">Autobiographical comics about the absurdity of everyday life.</p>
+
+    <p class="status"><span>✏️ new site under construction</span></p>
+
+    <ul class="links">
+      <li>
+        <a class="coral" href="https://joanchao.mmm.page">
+          <span>Bookmark + sticker bundle<small>holographic bookmark, stickers &amp; a handwritten letter</small></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a class="mint" href="https://joan-chao-art.kit.com/b2715d874f">
+          <span>Join the newsletter<small>new comics &amp; updates in your inbox</small></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a class="lav" href="https://instagram.com/joanchao">
+          <span>Instagram<small>@joanchao</small></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+
+    <footer>say hi: <a href="mailto:hello@joanchao.com">hello@joanchao.com</a></footer>
+  </main>
+</body>
+</html>
