@@ -61,6 +61,31 @@
     box-shadow: 8px 8px 0 var(--ink);
     padding: 40px 34px 32px;
   }
+  /* ---------- doodle avatar ---------- */
+  .avatar {
+    position: absolute;
+    top: -46px;
+    right: -30px;
+    width: 132px;
+    height: 132px;
+    z-index: 2;
+    transform: rotate(8deg);
+    transition: transform .2s ease;
+  }
+  .avatar:hover { transform: rotate(-6deg) scale(1.06); }
+  .avatar .wave { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .avatar .wave path { fill: var(--coral); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+  .avatar img {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: var(--sky);
+    border: 3px solid var(--ink);
+    object-fit: cover;
+  }
   .title-block {
     display: inline-block;
     background: var(--butter);
@@ -133,12 +158,14 @@
   @media (max-width: 560px) {
     .card { padding: 34px 22px 26px; box-shadow: 6px 6px 0 var(--ink); }
     .title-block { margin-left: -36px; }
+    .avatar { width: 104px; height: 104px; top: -40px; right: -14px; }
+    .avatar img { top: 14px; left: 14px; width: 76px; height: 76px; }
     .rect-lav, .tri { display: none; }
     .circle-butter { width: 240px; height: 240px; }
     .star { width: 120px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .links a { transition: none; }
+    .links a, .avatar { transition: none; }
   }
 </style>
 </head>
@@ -157,6 +184,10 @@
   </div>
 
   <main class="card">
+    <div class="avatar">
+      <svg class="wave" viewBox="0 0 100 100" aria-hidden="true"><path d="M99.2 50.0L98.6 52.1L96.9 54.1L94.6 55.9L92.2 57.4L90.4 59.0L89.4 60.6L89.4 62.4L90.3 64.7L91.6 67.2L92.7 69.9L93.1 72.5L92.6 74.6L91.0 76.1L88.6 77.0L85.7 77.4L82.9 77.6L80.5 77.9L78.8 78.8L77.9 80.5L77.6 82.9L77.4 85.7L77.0 88.6L76.1 91.0L74.6 92.6L72.5 93.1L69.9 92.7L67.2 91.6L64.7 90.3L62.4 89.4L60.6 89.4L59.0 90.4L57.4 92.2L55.9 94.6L54.1 96.9L52.1 98.6L50.0 99.2L47.9 98.6L45.9 96.9L44.1 94.6L42.6 92.2L41.0 90.4L39.4 89.4L37.6 89.4L35.3 90.3L32.8 91.6L30.1 92.7L27.5 93.1L25.4 92.6L23.9 91.0L23.0 88.6L22.6 85.7L22.4 82.9L22.1 80.5L21.2 78.8L19.5 77.9L17.1 77.6L14.3 77.4L11.4 77.0L9.0 76.1L7.4 74.6L6.9 72.5L7.3 69.9L8.4 67.2L9.7 64.7L10.6 62.4L10.6 60.6L9.6 59.0L7.8 57.4L5.4 55.9L3.1 54.1L1.4 52.1L0.8 50.0L1.4 47.9L3.1 45.9L5.4 44.1L7.8 42.6L9.6 41.0L10.6 39.4L10.6 37.6L9.7 35.3L8.4 32.8L7.3 30.1L6.9 27.5L7.4 25.4L9.0 23.9L11.4 23.0L14.3 22.6L17.1 22.4L19.5 22.1L21.2 21.2L22.1 19.5L22.4 17.1L22.6 14.3L23.0 11.4L23.9 9.0L25.4 7.4L27.5 6.9L30.1 7.3L32.8 8.4L35.3 9.7L37.6 10.6L39.4 10.6L41.0 9.6L42.6 7.8L44.1 5.4L45.9 3.1L47.9 1.4L50.0 0.8L52.1 1.4L54.1 3.1L55.9 5.4L57.4 7.8L59.0 9.6L60.6 10.6L62.4 10.6L64.7 9.7L67.2 8.4L69.9 7.3L72.5 6.9L74.6 7.4L76.1 9.0L77.0 11.4L77.4 14.3L77.6 17.1L77.9 19.5L78.8 21.2L80.5 22.1L82.9 22.4L85.7 22.6L88.6 23.0L91.0 23.9L92.6 25.4L93.1 27.5L92.7 30.1L91.6 32.8L90.3 35.3L89.4 37.6L89.4 39.4L90.4 41.0L92.2 42.6L94.6 44.1L96.9 45.9L98.6 47.9Z"/></svg>
+      <img src="/avatar.svg" alt="Doodle self-portrait of Joan">
+    </div>
     <div class="title-block"><h1>joanchao</h1></div>
     <p class="tagline">Look at me, I'm on the internet! Weeeee!</p>
 
